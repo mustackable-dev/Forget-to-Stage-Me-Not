@@ -2,6 +2,7 @@ package dev.mustackable.forgettostagemenot
 
 import com.intellij.openapi.ui.Messages
 import com.intellij.openapi.vcs.CheckinProjectPanel
+import com.intellij.openapi.vcs.FileStatus
 import com.intellij.openapi.vcs.changes.CommitContext
 import com.intellij.openapi.vcs.checkin.CheckinHandler
 import com.intellij.openapi.vcs.checkin.CheckinHandlerFactory
@@ -20,21 +21,26 @@ class UnstagedWarningCheckinHandler(private val panel: CheckinProjectPanel) : Ch
     override fun beforeCheckin(): ReturnResult {
         val project = panel.project
 
-        val gitRepositoryManager = GitRepositoryManager.getInstance(project)
-        if (gitRepositoryManager.repositories.isEmpty()) {
+        if (GitRepositoryManager.getInstance(project).repositories.isEmpty()) {
             return ReturnResult.COMMIT
         }
 
-        val isStagingEnabled = GitVcsApplicationSettings.getInstance().isStagingAreaEnabled
-        if (!isStagingEnabled) {
+        if (!GitVcsApplicationSettings.getInstance().isStagingAreaEnabled) {
             return ReturnResult.COMMIT
         }
 
-        val stageTrackerState = GitStageTracker.getInstance(project).state
+        var stageTracker = GitStageTracker.getInstance(project)
+        var stageTrackerState = stageTracker.state;
 
-        val hasUnstagedChanges = stageTrackerState.changedRoots.any { it !in stageTrackerState.stagedRoots }
+        val hasStagedChanges = stageTrackerState.rootStates.values.any({ state ->
+            state.hasStagedFiles()
+        })
 
-        if (hasUnstagedChanges) {
+        var hasUnstagedChanges = stageTrackerState.rootStates.values.any({state ->
+            state.statuses.values.any({ status -> status.getUnStagedStatus() == FileStatus.MODIFIED})
+        })
+
+        if (hasStagedChanges && hasUnstagedChanges) {
             val response = Messages.showYesNoDialog(
                 project,
                 "You have unstaged changes in your workspace. Are you sure you want to commit without staging them?",
