@@ -30,9 +30,9 @@ class UnstagedWarningCheckinHandler(private val panel: CheckinProjectPanel) : Ch
             return ReturnResult.COMMIT
         }
 
-        val stageTracker = GitStageTracker.getInstance(project)
+        val stageTrackerState = GitStageTracker.getInstance(project).state
 
-        val hasUnstagedChanges = !stageTracker.state.changedRoots.isEmpty() && stageTracker.state.stagedRoots.isNotEmpty()
+        val hasUnstagedChanges = stageTrackerState.changedRoots.any { it !in stageTrackerState.stagedRoots }
 
         if (hasUnstagedChanges) {
             val response = Messages.showYesNoDialog(
