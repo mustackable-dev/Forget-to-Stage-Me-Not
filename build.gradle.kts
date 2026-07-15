@@ -12,7 +12,7 @@ plugins {
 
 dependencies {
     intellijPlatform {
-        intellijIdea("2025.2.6.2")
+        rider("2025.2")
         bundledPlugin("Git4Idea")
     }
 }
