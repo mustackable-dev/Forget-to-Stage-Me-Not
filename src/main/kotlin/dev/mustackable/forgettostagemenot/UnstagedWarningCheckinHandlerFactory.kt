@@ -29,14 +29,14 @@ class UnstagedWarningCheckinHandler(private val panel: CheckinProjectPanel) : Ch
             return ReturnResult.COMMIT
         }
 
-        var stageTracker = GitStageTracker.getInstance(project)
-        var stageTrackerState = stageTracker.state;
+        val stageTracker = GitStageTracker.getInstance(project)
+        val stageTrackerState = stageTracker.state
 
         val hasStagedChanges = stageTrackerState.rootStates.values.any({ state ->
             state.hasStagedFiles()
         })
 
-        var hasUnstagedChanges = stageTrackerState.rootStates.values.any({state ->
+        val hasUnstagedChanges = stageTrackerState.rootStates.values.any({state ->
             state.statuses.values.any({ status -> status.getUnStagedStatus() == FileStatus.MODIFIED})
         })
 
