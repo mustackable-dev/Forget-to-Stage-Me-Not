@@ -10,9 +10,4 @@
 
     <depends>com.intellij.modules.platform</depends>
     <depends optional="true" config-file="withGit.xml">Git4Idea</depends>
-
-    <extensions defaultExtensionNs="com.intellij">
-        <checkinHandlerFactory
-                implementation="dev.mustackable.forgettostagemenot.UnstagedWarningCheckinHandlerFactory"/>
-    </extensions>
 </idea-plugin>
