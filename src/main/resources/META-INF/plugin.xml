@@ -1,19 +1,18 @@
-<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
-    <id>com.github.vkotsevmustackable.forgettostagemenot</id>
+    <id>dev.mustackable.forgettostagemenot</id>
     <name>Forget-to-Stage-Me-Not</name>
-    <vendor>vkotsev-mustackable</vendor>
+    <vendor url="https://mustackable.dev">Mustackable.dev</vendor>
     <description><![CDATA[
-        <p><b>Forget-to-Stage-Me-Not</b> is a repository that provides a pure template to make it easier to create a new plugin project.</p>
-        <p>The main goal of this template is to speed up the setup phase of plugin development for both new and experienced developers by preconfiguring the project scaffold and CI, linking to the proper documentation pages, and keeping everything organized.</p>
+        <p><b>Forget-to-Stage-Me-Not</b> is a plugin that shows a warning each time you try to git commit from the UI
+        and you have unstaged changes. Useful for developers coming from IDEs (like Visual Studio) where this case is
+        handled explicitly.</p>
     ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
-
-    <resource-bundle>messages.MyBundle</resource-bundle>
+    <depends>Git4Idea</depends>
 
     <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.vkotsevmustackable.forgettostagemenot.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.vkotsevmustackable.forgettostagemenot.startup.MyProjectActivity" />
+        <checkinHandlerFactory
+                implementation="dev.mustackable.forgettostagemenot.UnstagedWarningCheckinHandlerFactory"/>
     </extensions>
 </idea-plugin>
